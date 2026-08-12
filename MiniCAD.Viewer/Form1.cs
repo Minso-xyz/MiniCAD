@@ -13,11 +13,9 @@ namespace MiniCAD.Viewer
         }
 
         private Camera _camera = new Camera();
+        private BoundingBox _box;
         List<Line> _lines = new List<Line>();
         List<Circle> _circles = new List<Circle>();
-
-        int num_Line = 0;
-        int num_Circle = 0;
 
         public void LoadDxf(string dxfFilePath)
         {
@@ -26,6 +24,10 @@ namespace MiniCAD.Viewer
             string[] lines = dxfReader.ReadFile(dxfFilePath);
             _lines = dxfReader.ReadLines(lines);
             _circles = dxfReader.ReadCircles(lines);
+
+            // Calculate the BoundingBox includes all the entities
+            BoundingBox boxAll = dxfReader.GetEntireBoundingBox(_lines, _circles);
+            _box = boxAll;
 
             // Update the number of entities
             Num_Line.Text = _lines.Count.ToString();
@@ -93,7 +95,15 @@ namespace MiniCAD.Viewer
 
         private void button_FitAll_Click(object sender, EventArgs e)
         {
+            double zoom = _camera.FitAllZoom(800, 500, 1, _box);
+            (double, double) offset = _camera.FitAllOffset(800, 500, zoom, _box);
 
+            textBox_Zoom.Text = Math.Round(zoom,2).ToString();
+            textBox_OffsetX.Text = Math.Round(offset.Item1,2).ToString();
+            textBox_OffsetY.Text = Math.Round(offset.Item2,2).ToString();
+
+            _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
+            viewerPanel.Invalidate();   // Update the viewer
         }
 
         private void button_Apply_Click(object sender, EventArgs e)
@@ -106,16 +116,18 @@ namespace MiniCAD.Viewer
         {
             double addedValue = Math.Round(Convert.ToDouble(textBox_Zoom.Text) + 0.1, 2);
             textBox_Zoom.Text = (addedValue).ToString();
+
             _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
-            viewerPanel.Invalidate();
+            viewerPanel.Invalidate();   // Update the viewer
         }
 
         private void button_ZoomOut_Click(object sender, EventArgs e)
         {
             double reducedValue = Math.Round(Convert.ToDouble(textBox_Zoom.Text) - 0.1, 2);
             textBox_Zoom.Text = (reducedValue).ToString();
+
             _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
-            viewerPanel.Invalidate();
+            viewerPanel.Invalidate();   // Update the viewer
         }
     }
 }
