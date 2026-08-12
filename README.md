@@ -11,7 +11,9 @@ MiniCAD is still under active development. Many features are incomplete and the 
 
 ### MiniCAD Viewer
 
-![MiniCAD Viewer](docs/images/ViewerUI.png)
+![MiniCAD Viewer](MiniCAD.Viewer/ViewerUI.png)
+
+MiniCAD.Viewer/ViewerUI.png
 
 The current viewer can load a DXF file and display supported entities such as Lines and Circles.
 
