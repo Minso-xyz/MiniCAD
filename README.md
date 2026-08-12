@@ -15,6 +15,24 @@ MiniCAD is still under active development. Many features are incomplete and the 
 
 MiniCAD.Viewer/ViewerUI.png
 
+### Procedure
+
+```text
+Mathematics
+    ↓
+Computational Geometry
+    ↓
+CAD Data Structures
+    ↓
+DXF Parsing
+    ↓
+Coordinate Transformation
+    ↓
+Rendering
+    ↓
+Interactive Viewer
+```
+
 The current viewer can load a DXF file and display supported entities such as Lines and Circles.
 
 ---
@@ -58,14 +76,14 @@ Current functionality includes:
 - Loading multiple entities from a single DXF file
 
 Example:
-
+```text
 DXF
  ├── LINE
  ├── CIRCLE
  ├── LINE
  ├── CIRCLE
  └── ...
-
+```
 These entities are converted into MiniCAD geometry objects and passed to the viewer.
 
 
@@ -86,11 +104,11 @@ Current functionality:
 - Basic viewer UI
 
 
-
 ### Architecture
 
 The project is currently organized into several components:
 
+```text
 MiniCAD
 │
 ├── MiniCAD.Geometry
@@ -117,7 +135,8 @@ MiniCAD
     ├── Form1.cs
     ├── Camera.cs
     └── ...
-    
+```
+
 The overall architecture is evolving as the project grows.
 
 
@@ -125,6 +144,7 @@ The overall architecture is evolving as the project grows.
 
 MiniCAD uses a separation between world coordinates and screen coordinates.
 
+```text
 World Coordinates
        │
        ▼
@@ -138,7 +158,7 @@ World → Screen
        │
        ▼
      Viewer
-
+```
 
 The current camera supports:
 
@@ -157,22 +177,22 @@ The geometry library is being developed using automated unit tests with xUnit.
 
 Example:
 
+```csharp
 [Theory]
-[InlineData(0, 0, 3, 4, 5)]
-public void DistanceTo_ShouldReturnFive(
-    double x1,
-    double y1,
-    double x2,
-    double y2,
-    double expected)
+[InlineData(1, 0, 1, 0, 0)]
+[InlineData(1, 0, 0, 1, 90)]
+[InlineData(1, 0, -1, 0, 180)]
+[InlineData(0, 1, 1, 0, 0)]
+public void AngleTo(double x1, double y1, double x2, double y2, double expected)
 {
-    Point p1 = new Point(x1, y1);
-    Point p2 = new Point(x2, y2);
-
-    double actual = p1.DistanceTo(p2);
+    Vector v1 = new Vector(x1, y1);
+    Vector v2 = new Vector(x2, y2);
+    double actualRadian = v1.AngleTo(v2);
+    double actual = actualRadian * 180 / Math.PI;
 
     Assert.Equal(expected, actual, 0.001);
 }
+```
 
 The test suite is being expanded as new geometry functionality is implemented.
 
@@ -200,75 +220,60 @@ Areas being studied include:
 - NURBS
 
 
+
 ### Roadmap
 
 ### Phase 1 - Basic Geometry
-- Point
-- Vector
-- Line
-- Circle
-- Basic transformations
-- BoundingBox
-- Matrix2D
-- More robust intersection algorithms
-- Polygon containment
-- Triangle geometry
+- [x] Point
+- [x] Vector
+- [x] Line
+- [x] Circle
+- [x] Basic transformations
+- [x] BoundingBox
+- [x] Matrix2D
+- [x] UnitTests
 
  ### Phase 2 - DXF
-- Read ASCII DXF
-- Parse group code/value pairs
-- Read LINE entities
-- Read CIRCLE entities
-- Read ARC
-- Read POLYLINE
-- Read LWPOLYLINE
-- Read additional entities
-- DXF writer
+- [x] DXF file reading
+- [x] DXF pair parsing
+- [x] LINE
+- [x] CIRCLE
+- [ ] ARC
+- [ ] POLYLINE
+- [ ] SPLINE
+- [ ] DXF Writer
 
-### Viewer
-- Basic WinForms viewer
-- DXF file selection
-- Line rendering
-- Circle rendering
-- Camera
-- Zoom
-- Offset/Pan foundation
-- Fit All
-- Mouse wheel zoom
-- Mouse pan
-- Entity selection
-- Highlight selected entities
-- Viewport coordinate conversion
-- Grid
-- Snap
+### Phase 3 - Viewer
+- [x] Windows Forms viewer
+- [x] DXF loading
+- [x] Basic rendering
+- [x] Camera
+- [x] World-to-screen transformation
+- [x] Zoom
+- [x] Offset / Pan
+- [ ] Mouse interaction
+- [ ] Selection
+- [ ] Grid
+- [ ] Coordinate system
+- [ ] Layers
 
-### Advanced Geometry
-- Polygon
-- Convex Hull
-- Line-Line intersection
-- Line-Circle intersection
-- Circle-Circle intersection
-- Arc
-- Bézier curves
-- Curve intersection
-- Curve bounding boxes
+### Phase 4 — Computational Geometry
+- [ ] Polygon.Contains
+- [ ] Triangle.Contains
+- [ ] Line intersection
+- [ ] Line-Circle intersection
+- [ ] Circle-Circle intersection
+- [ ] Convex Hull
+- [ ] Curve intersection
+- [ ] Boolean geometry
 
-### 3D Geometry
-- 3D Point / Vector
-- 3D transformations
-- Mesh
-- Half-edge topology
-- B-Rep
-- Surface representation
-- NURBS
-
-### Future
-- 3D viewer
-- STEP support
-- IGES support
-- Basic modeling operations
-- Boolean operations
-- More complete CAD kernel architecture
+### Phase 5 — Advanced Geometry
+- [ ] Bezier Curves
+- [ ] Mesh
+- [ ] Half-edge data structure
+- [ ] B-Rep
+- [ ] NURBS
+- [ ] Surface evaluation
 
 
-🚧 More features will be added continuously!
+### 🚧 More features will be added continuously!
