@@ -3,6 +3,7 @@ using MiniCAD.dxf;
 
 //Point p1 = new Point(30, 40);
 //Point p2 = new Point(0, 0);
+//Point p3 = new Point(0, 0);
 
 //double distance = p1.DistanceTo(p2);
 //Point midPoint = p1.MidPointWith(p2);
