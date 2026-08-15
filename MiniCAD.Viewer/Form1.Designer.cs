@@ -32,6 +32,7 @@
             viewerPanel = new Panel();
             textBox_Zoom = new TextBox();
             groupBox1 = new GroupBox();
+            button_Reset = new Button();
             button_Apply = new Button();
             button_ZoomOut = new Button();
             button_ZoomIn = new Button();
@@ -103,6 +104,7 @@
             // 
             // groupBox1
             // 
+            groupBox1.Controls.Add(button_Reset);
             groupBox1.Controls.Add(button_Apply);
             groupBox1.Controls.Add(button_ZoomOut);
             groupBox1.Controls.Add(button_ZoomIn);
@@ -119,6 +121,16 @@
             groupBox1.TabIndex = 3;
             groupBox1.TabStop = false;
             groupBox1.Text = "Camera";
+            // 
+            // button_Reset
+            // 
+            button_Reset.Location = new Point(26, 105);
+            button_Reset.Name = "button_Reset";
+            button_Reset.Size = new Size(60, 23);
+            button_Reset.TabIndex = 10;
+            button_Reset.Text = "Reset";
+            button_Reset.UseVisualStyleBackColor = true;
+            button_Reset.Click += button_Reset_Click;
             // 
             // button_Apply
             // 
@@ -478,6 +490,8 @@
             // 
             openFileDialog1.FileName = "openFileDialog1";
             // 
+            
+            // 
             // Form1
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
@@ -547,5 +561,6 @@
         private Label label17;
         private Label label16;
         private Label Num_Circle;
+        private Button button_Reset;
     }
 }

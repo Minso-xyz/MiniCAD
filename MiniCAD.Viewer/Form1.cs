@@ -12,6 +12,8 @@ namespace MiniCAD.Viewer
             viewerPanel.Paint += ViewerPanel_Paint;
         }
 
+        Graphics g;
+        DxfReader dxfReader;
         private Camera _camera = new Camera();
         private BoundingBox _box;
         List<Line> _lines = new List<Line>();
@@ -20,7 +22,7 @@ namespace MiniCAD.Viewer
         public void LoadDxf(string dxfFilePath)
         {
             // Read Lines and Circles
-            DxfReader dxfReader = new DxfReader();
+            dxfReader = new DxfReader();
             string[] lines = dxfReader.ReadFile(dxfFilePath);
             _lines = dxfReader.ReadLines(lines);
             _circles = dxfReader.ReadCircles(lines);
@@ -43,7 +45,16 @@ namespace MiniCAD.Viewer
 
         private void ViewerPanel_Paint(object? sender, PaintEventArgs e)
         {
-            Graphics g = e.Graphics;
+            g = e.Graphics;
+
+            //// Origin point
+            //Geometry.Point origin = _camera.WorldToScreen(new Geometry.Point(0, 0));
+            //g.FillEllipse(
+            //    Brushes.Blue,
+            //    (float)origin.X - 3,
+            //    (float)origin.Y - 3,
+            //    6,
+            //    6);
 
             // Lines
             foreach (Line _line in _lines)
@@ -98,9 +109,9 @@ namespace MiniCAD.Viewer
             double zoom = _camera.FitAllZoom(800, 500, 1, _box);
             (double, double) offset = _camera.FitAllOffset(800, 500, zoom, _box);
 
-            textBox_Zoom.Text = Math.Round(zoom,2).ToString();
-            textBox_OffsetX.Text = Math.Round(offset.Item1,2).ToString();
-            textBox_OffsetY.Text = Math.Round(offset.Item2,2).ToString();
+            textBox_Zoom.Text = Math.Round(zoom, 2).ToString();
+            textBox_OffsetX.Text = Math.Round(offset.Item1, 2).ToString();
+            textBox_OffsetY.Text = Math.Round(offset.Item2, 2).ToString();
 
             _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
             viewerPanel.Invalidate();   // Update the viewer
@@ -128,6 +139,29 @@ namespace MiniCAD.Viewer
 
             _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
             viewerPanel.Invalidate();   // Update the viewer
+        }
+
+        private void button_Reset_Click(object sender, EventArgs e)
+        {
+            textBox_Zoom.Text = "1.0";
+            textBox_OffsetX.Text = "0";
+            textBox_OffsetY.Text = "0";
+
+            _camera.FitAll(Convert.ToDouble(textBox_Zoom.Text), Convert.ToDouble(textBox_OffsetX.Text), Convert.ToDouble(textBox_OffsetY.Text));
+            viewerPanel.Invalidate();   // Update the viewer
+        }
+
+        public void DrawEntireBoundingBox(BoundingBox entireBoundingBox)
+        {
+            Geometry.Point min = _camera.WorldToScreen(entireBoundingBox.Min);
+            Geometry.Point max = _camera.WorldToScreen(entireBoundingBox.Max);
+
+            g.DrawRectangle(
+                Pens.Magenta,
+                (float)min.X,
+                (float)max.Y,
+                (float)(max.X - min.X),
+                (float)(min.Y - max.Y));
         }
     }
 }

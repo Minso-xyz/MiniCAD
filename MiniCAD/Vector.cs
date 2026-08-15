@@ -12,6 +12,8 @@ namespace MiniCAD.Geometry
 
         public double LengthSquared => (X * X) + (Y * Y);
 
+        public Vector SubtractFrom(Point other) => new Vector(other.X - X, other.Y - Y);
+
         public Vector Normalize()
         {
             double size = Length;
