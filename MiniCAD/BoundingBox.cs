@@ -18,10 +18,25 @@ namespace MiniCAD.Geometry
             Max = max;
         }
 
-        public Boolean Contains()
+        public bool Contains(Point point)
         {
-            Boolean result = false;
-            return result;
+            bool x = false;
+            bool y = false;
+
+            if (point.X >= Min.X && point.X <= Max.X) { x = true; }
+            if (point.Y >= Min.Y && point.Y <= Max.Y) { y = true; }
+            return x && y;
+        }
+
+        public bool Intersects(BoundingBox other)
+        {
+            bool x = false;
+            bool y = false;
+
+            if (Max.X >= other.Min.X && other.Max.X >= Min.X) x = true;
+            if (Max.Y >= other.Min.Y && other.Max.Y >= Min.Y) y = true;
+
+            return x && y; 
         }
 
         public double Width => Max.X - Min.X;
