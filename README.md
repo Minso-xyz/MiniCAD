@@ -259,7 +259,7 @@ Areas being studied include:
 
 ### Phase 4 — Computational Geometry
 - [ ] Polygon.Contains
-- [ ] Triangle.Contains
+- [x] Triangle.Contains
 - [ ] Line intersection
 - [ ] Line-Circle intersection
 - [ ] Circle-Circle intersection
@@ -268,7 +268,7 @@ Areas being studied include:
 - [ ] Boolean geometry
 
 ### Phase 5 — Advanced Geometry
-- [ ] Bezier Curves
+- [x] Bezier Curves
 - [ ] Mesh
 - [ ] Half-edge data structure
 - [ ] B-Rep
