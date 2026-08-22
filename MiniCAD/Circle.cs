@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MiniCAD.Geometry
 {
-    public class Circle
+    public class Circle : Curve
     {
         public Point Center { get; }
         public double Radius { get; }

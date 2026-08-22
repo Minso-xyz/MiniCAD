@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 
 namespace MiniCAD.Geometry
 {
-    public class Line
+    public class Line : Curve
     {
         public Point Start { get; }
         public Point End { get; } 

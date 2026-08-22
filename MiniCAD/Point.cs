@@ -87,6 +87,27 @@ public record Point(double X, double Y)
             a.X - b.X,
             a.Y - b.Y);
     }
+
+    public static Point operator *(Point p, double factor)
+    {
+        return new Point(
+            p.X * factor,
+            p.Y * factor);
+    }
+
+    public static Point operator *(double factor, Point p)
+    {
+        return new Point(
+            factor * p.X,
+            factor * p.Y);
+    }
+
+    public static Point operator +(Point p1, Point p2)
+    {
+        return new Point(
+            p1.X + p2.X,
+            p1.Y + p2.Y);
+    }
  
 
 }
