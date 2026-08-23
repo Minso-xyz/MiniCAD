@@ -60,5 +60,15 @@ namespace MiniCAD.Geometry
             return result;
         }
 
+        public List<Point> GetVertices()
+        {
+            return Vertices.ToList();
+        }
+
+        public int Count()
+        {
+            return Vertices.Count();
+        }
+
     }
 }
